@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صيانة الفروع</title>
 <meta name="description" content="متابعة طلبات الصيانة في الفروع">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#ffede9">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="الصيانة">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="صيانة الفت">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#56616b,#9aa8b2);--pan:light-dark(#e3ecf0,#18252c);--line:light-dark(#d3dde2,#263640);--card:light-dark(#fff,#142128);--red:#e3120b;--sl:light-dark(#2e6f8e,#72b3d2);--amb:light-dark(#b26b00,#e5a13a);--grn:light-dark(#1d7a4c,#4cc48a)}
+:root{color-scheme:light dark;--brand:#a94a92;--hbg:#ffede9;--hink:#5a2550;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#56616b,#9aa8b2);--pan:light-dark(#e3ecf0,#18252c);--line:light-dark(#d3dde2,#263640);--card:light-dark(#fff,#142128);--red:#e3120b;--sl:light-dark(#2e6f8e,#72b3d2);--amb:light-dark(#b26b00,#e5a13a);--grn:light-dark(#1d7a4c,#4cc48a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 h1,h2,h3{line-height:1.15;margin:0}
@@ -25,14 +25,14 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sl);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{background:#121212;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;position:relative}
+header{background:var(--hbg);color:var(--hink);border-bottom:3px solid var(--brand);padding:calc(14px + env(safe-area-inset-top)) 16px 16px;position:relative}
 header .in{max-width:980px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header .tab{position:absolute;top:0;inset-inline-start:16px;width:44px;height:6px;background:var(--red)}
-header h1{font-size:24px;font-weight:700;flex:1}
-#who{font-size:14px;background:rgb(255 255 255/.14);padding:4px 12px;border-radius:99px}
+header .lg{height:46px;width:auto;display:block}
+header h1{font-size:22px;font-weight:700;flex:1;color:var(--hink)}
+#who{font-size:14px;background:rgb(169 74 146/.12);padding:4px 12px;border-radius:99px}
 #who:empty,#out[hidden],#inst[hidden]{display:none}
-.hb{border:1px solid rgb(255 255 255/.35);background:none;color:#fff;border-radius:99px;padding:4px 14px;min-height:36px;font-size:14px}
-#inst{background:var(--red);border-color:var(--red)}
+.hb{border:1px solid var(--brand);background:none;color:var(--brand);border-radius:99px;padding:4px 14px;min-height:36px;font-size:14px}
+#inst{background:var(--brand);color:#fff}
 
 main{max-width:980px;margin:auto;padding:16px}
 .tip{display:flex;gap:10px;align-items:flex-start;background:var(--pan);padding:12px 14px;margin-bottom:16px;font-size:14px}
@@ -54,7 +54,7 @@ main{max-width:980px;margin:auto;padding:16px}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px;padding:4px 0}
 .bar i{display:block;height:12px;background:var(--sl)}
 .bar b{text-align:end}
-.bar.m{grid-template-columns:7.5em minmax(0,1fr) 7.5em}.bar.m i{background:var(--red)}
+.bar.m{grid-template-columns:7.5em minmax(0,1fr) 7.5em}.bar.m i{background:var(--brand)}
 .empty{color:var(--mut);font-size:14px;padding:10px 0}
 .flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .flt select,.flt input{flex:1 1 140px}
@@ -69,7 +69,7 @@ textarea{min-height:90px;resize:vertical}
 .late{font-size:12px;font-weight:700;color:var(--red);border:1px solid var(--red);padding:1px 8px;border-radius:99px}
 .pr-urgent{color:var(--red);font-weight:700;font-size:12px}
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:10px 18px;min-height:44px;font-weight:600}
-.btn.red{background:var(--red);color:#fff}
+.btn.red{background:var(--brand);color:#fff}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.5}
 .form{display:grid;gap:14px;max-width:640px}
@@ -92,13 +92,13 @@ section.blk>h3{font-size:18px;border-bottom:2px solid var(--ink);padding-bottom:
 .auth{max-width:440px;margin:10px auto}
 .tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:16px}
 .tabs button{flex:1;border:0;background:none;padding:12px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--brand)}
 .err{color:var(--red);font-size:14px;margin:0}
 
 nav{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;max-width:200px;border:0;background:none;padding:8px 4px 10px;min-height:60px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--mut);border-top:3px solid transparent}
 nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
-nav button[aria-current=page]{color:var(--ink);border-top-color:var(--red);font-weight:600}
+nav button[aria-current=page]{color:var(--brand);border-top-color:var(--brand);font-weight:600}
 nav:empty{display:none}
 
 #sheet{position:fixed;inset:0;z-index:10;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center}
@@ -134,7 +134,7 @@ nav:empty{display:none}
 </style>
 </head>
 <body>
-<header><span class="tab"></span><div class="in"><h1>صيانة الفروع</h1><span id="who"></span><button class="hb" id="inst" hidden>تثبيت التطبيق</button><button class="hb" id="out" hidden>خروج</button></div></header>
+<header><div class="in"><img class="lg" src="logo-mark.png" alt="حلويات الفت"><h1>صيانة الفروع</h1><span id="who"></span><button class="hb" id="inst" hidden>تثبيت التطبيق</button><button class="hb" id="out" hidden>خروج</button></div></header>
 <main id="view"><p class="empty">جارٍ التحميل…</p></main>
 <nav id="nav"></nav>
 <div id="sheet" hidden><div class="pane" id="pane"></div></div>

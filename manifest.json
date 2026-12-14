@@ -1,6 +1,6 @@
 {
-  "name": "صيانة الفروع",
-  "short_name": "الصيانة",
+  "name": "صيانة حلويات الفت",
+  "short_name": "صيانة الفت",
   "description": "رفع طلبات الصيانة ومتابعتها في الفروع",
   "lang": "ar",
   "dir": "rtl",
@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#121212",
-  "theme_color": "#121212",
+  "background_color": "#ffede9",
+  "theme_color": "#ffede9",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
